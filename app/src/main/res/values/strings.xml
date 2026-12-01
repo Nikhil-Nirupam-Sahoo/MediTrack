@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediTrack</string>
+    <string name="tagline">Your medicines, on time.</string>
+
+    <!-- Auth -->
+    <string name="welcome_back">Welcome back</string>
+    <string name="login_subtitle">Sign in to keep your doses on track.</string>
+    <string name="create_account">Create account</string>
+    <string name="create_account_subtitle">A few details and you are ready to go.</string>
+    <string name="full_name">Full name</string>
+    <string name="email">Email address</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="login">Sign in</string>
+    <string name="register">Create account</string>
+    <string name="no_account">New to MediTrack? </string>
+    <string name="have_account">Already have an account? </string>
+    <string name="sign_up">Sign up</string>
+    <string name="sign_in">Sign in</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="auth_privacy_note">Your health data stays private on this device.</string>
+    <string name="error_required">This field is required</string>
+    <string name="error_email">Enter a valid email address</string>
+    <string name="error_password">Password must be at least 6 characters</string>
+    <string name="error_password_match">Passwords do not match</string>
+    <string name="error_email_taken">An account with this email already exists</string>
+    <string name="error_invalid_login">Incorrect email or password</string>
+    <string name="welcome_user">Welcome, %1$s!</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_medicines">Medicines</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_history">History</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home -->
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="today">Today</string>
+    <string name="taken">Taken</string>
+    <string name="pending">Pending</string>
+    <string name="skipped">Skipped</string>
+    <string name="overdue">Overdue</string>
+    <string name="upcoming">Upcoming</string>
+    <string name="next_medicine">Next medicine</string>
+    <string name="all_done_title">All done for today</string>
+    <string name="all_done_subtitle">Great job. Your next dose will be right on time.</string>
+    <string name="no_next_dose">No more doses today</string>
+    <string name="no_next_dose_subtitle">Take a breath — you are all caught up.</string>
+    <string name="today_schedule">Today\'s schedule</string>
+    <string name="todays_doses">%1$d doses today</string>
+    <string name="mark_taken">Mark taken</string>
+    <string name="skip">Skip</string>
+    <string name="snooze">Snooze 10 min</string>
+    <string name="no_doses_today">No doses scheduled today</string>
+    <string name="no_doses_today_subtitle">Add a medicine and build a schedule to get started.</string>
+    <string name="low_stock">Low stock</string>
+    <string name="low_stock_message">%1$s is running low — %2$d left</string>
+    <string name="low_stock_title">Running low</string>
+    <string name="doses_left">%1$d of %2$d doses left</string>
+    <string name="exact_alarm_banner">Enable exact alarms so reminders arrive on time.</string>
+    <string name="enable">Enable</string>
+    <string name="dose_taken_toast">Dose marked as taken</string>
+    <string name="dose_skipped_toast">Dose skipped</string>
+
+    <!-- Medicines -->
+    <string name="my_medicines">My medicines</string>
+    <string name="medicines_subtitle">Keep stock and details up to date.</string>
+    <string name="add_medicine">Add medicine</string>
+    <string name="edit_medicine">Edit medicine</string>
+    <string name="medicine_name">Medicine name</string>
+    <string name="medicine_name_hint">e.g. Paracetamol</string>
+    <string name="dosage">Strength / dosage</string>
+    <string name="dosage_hint">e.g. 500 mg</string>
+    <string name="total_stock">Total stock</string>
+    <string name="remaining_stock">Remaining stock</string>
+    <string name="units">units</string>
+    <string name="low_stock_threshold">Low stock alert at</string>
+    <string name="low_stock_threshold_hint">e.g. 5</string>
+    <string name="notes">Notes</string>
+    <string name="notes_hint">Anything to remember, e.g. after food</string>
+    <string name="save_medicine">Save medicine</string>
+    <string name="stock_summary">%1$d of %2$d left</string>
+    <string name="stock_units">%1$d units in stock</string>
+    <string name="empty_medicines">No medicines yet</string>
+    <string name="empty_medicines_subtitle">Add your first medicine to start tracking doses and stock.</string>
+    <string name="delete_medicine">Delete medicine</string>
+    <string name="delete_medicine_confirm">Delete %1$s? Its schedules and dose history will also be removed.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="edit">Edit</string>
+    <string name="restock">Restock</string>
+    <string name="medicine_deleted">Medicine deleted</string>
+    <string name="medicine_saved">Medicine saved</string>
+    <string name="error_stock_remaining">Remaining cannot be more than total stock</string>
+    <string name="error_number">Enter a valid number</string>
+
+    <!-- Schedule -->
+    <string name="schedule">Schedule</string>
+    <string name="schedule_subtitle">Choose the days and times for each dose.</string>
+    <string name="add_schedule">Add schedule</string>
+    <string name="edit_schedule">Edit schedule</string>
+    <string name="select_medicine">Medicine</string>
+    <string name="dose_time">Dose time</string>
+    <string name="pick_time">Pick a time</string>
+    <string name="repeat_on">Repeat on</string>
+    <string name="dose_quantity">Doses per intake</string>
+    <string name="save_schedule">Save schedule</string>
+    <string name="every_day">Every day</string>
+    <string name="weekdays">Weekdays</string>
+    <string name="weekends">Weekends</string>
+    <string name="empty_schedules">No schedules yet</string>
+    <string name="empty_schedules_subtitle">Add a schedule so MediTrack can remind you at the right time.</string>
+    <string name="no_medicines_for_schedule">Add a medicine first, then create its schedule.</string>
+    <string name="schedule_saved">Schedule saved</string>
+    <string name="schedule_deleted">Schedule deleted</string>
+    <string name="delete_schedule_confirm">Delete this %1$s dose?</string>
+    <string name="dose_count">%1$d dose</string>
+    <string name="dose_count_plural">%1$d doses</string>
+    <string name="dose_per_intake">%1$d per intake</string>
+    <string name="dose_per_intake_plural">%1$d per intake</string>
+    <string name="schedule_disabled">Paused</string>
+    <string name="days_error">Select at least one day</string>
+
+    <!-- History -->
+    <string name="history">History</string>
+    <string name="history_subtitle">Your adherence over the last 30 days.</string>
+    <string name="adherence">Adherence</string>
+    <string name="adherence_summary">%1$d of %2$d doses taken</string>
+    <string name="missed">Missed</string>
+    <string name="streak">Day streak</string>
+    <string name="last_7_days">Last 7 days</string>
+    <string name="filter_all">All</string>
+    <string name="empty_history">No dose history yet</string>
+    <string name="empty_history_subtitle">Your taken, skipped and pending doses will appear here.</string>
+    <string name="empty_filter">Nothing matches this filter</string>
+
+    <!-- Profile -->
+    <string name="profile">Profile</string>
+    <string name="account">Account</string>
+    <string name="preferences">Preferences</string>
+    <string name="notifications">Notifications</string>
+    <string name="notifications_desc">Dose reminders and stock alerts</string>
+    <string name="exact_alarms">Exact alarms</string>
+    <string name="exact_alarms_on">On — reminders arrive on time</string>
+    <string name="exact_alarms_off">Off — reminders may be delayed</string>
+    <string name="open_settings">Open settings</string>
+    <string name="medicine_count">Medicines</string>
+    <string name="schedule_count">Schedules</string>
+    <string name="logged_doses">Doses logged</string>
+    <string name="logout">Sign out</string>
+    <string name="logout_confirm">Sign out of MediTrack?</string>
+    <string name="member_since">Member since %1$s</string>
+    <string name="version">MediTrack v%1$s</string>
+    <string name="notifications_disabled">Notifications disabled</string>
+    <string name="notifications_enabled">Notifications enabled</string>
+
+    <!-- Reminder popup -->
+    <string name="time_for_medicine">Time for your medicine</string>
+    <string name="reminder_dose_detail">%1$s · %2$d dose</string>
+    <string name="reminder_dose_detail_plural">%1$s · %2$d doses</string>
+    <string name="reminder_take_dose">Take %1$d dose now</string>
+    <string name="reminder_take_doses">Take %1$d doses now</string>
+    <string name="reminder_note">Take it as prescribed. Marking it taken updates your stock and history.</string>
+    <string name="later">Remind me later</string>
+
+    <!-- Notifications -->
+    <string name="dose_channel_name">Dose reminders</string>
+    <string name="dose_channel_desc">Reminders for each scheduled dose</string>
+    <string name="stock_channel_name">Stock alerts</string>
+    <string name="stock_channel_desc">Alerts when your medicine stock is running low</string>
+    <string name="notification_taken">Taken</string>
+    <string name="notification_skip">Skip</string>
+    <string name="notification_snooze">Snooze</string>
+    <string name="stock_notification_title">Stock running low</string>
+    <string name="stock_notification_text">%1$s has only %2$d left. Restock soon.</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="done">Done</string>
+    <string name="save">Save</string>
+    <string name="close">Close</string>
+    <string name="required">Required</string>
+    <string name="action_needed">Action needed</string>
+</resources>
