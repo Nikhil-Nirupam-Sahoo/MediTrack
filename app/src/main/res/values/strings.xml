@@ -185,4 +185,88 @@
     <string name="close">Close</string>
     <string name="required">Required</string>
     <string name="action_needed">Action needed</string>
+
+    <!-- Appearance -->
+    <string name="appearance">Appearance</string>
+    <string name="appearance_desc">Light, dark or follow your device</string>
+    <string name="theme_dialog_title">Choose theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_summary_system">Following system theme</string>
+    <string name="theme_summary_light">Light theme</string>
+    <string name="theme_summary_dark">Dark theme</string>
+    <string name="history_desc">View doses you took or skipped</string>
+
+    <!-- Shop -->
+    <string name="nav_shop">Shop</string>
+    <string name="shop_title">Pharmacy</string>
+    <string name="shop_subtitle">Browse everyday medicines and add them to your cart.</string>
+    <string name="shop_search_hint">Search medicines</string>
+    <string name="shop_cat_all">All</string>
+    <string name="shop_cat_pain">Pain relief</string>
+    <string name="shop_cat_cold">Cold &amp; allergy</string>
+    <string name="shop_cat_digestion">Digestion</string>
+    <string name="shop_cat_vitamins">Vitamins</string>
+    <string name="shop_cat_first_aid">First aid</string>
+    <string name="shop_cat_prescription">Prescription</string>
+    <string name="shop_add">Add</string>
+    <string name="shop_rx">Rx</string>
+    <string name="shop_rx_note">Prescription required</string>
+    <string name="shop_empty">No medicines match your search</string>
+    <string name="shop_cart_title">Your cart</string>
+    <string name="shop_cart_empty">Your cart is empty</string>
+    <string name="shop_view_cart">View cart</string>
+    <string name="shop_total">Total</string>
+    <string name="shop_place_order">Place order</string>
+    <string name="shop_clear_cart">Clear</string>
+    <string name="shop_order_placed">Order placed · saved on this device</string>
+    <string name="shop_orders">Orders</string>
+    <string name="shop_no_orders">No orders yet</string>
+    <string name="shop_order_line">%1$d × %2$s</string>
+    <string name="shop_price">₹%1$d</string>
+    <string name="shop_demo_note">Demo catalogue · orders are saved locally, no payment is taken.</string>
+    <string name="shop_added">Added to cart</string>
+    <string name="shop_help">Help</string>
+    <string name="decrease_quantity">Decrease quantity</string>
+    <string name="increase_quantity">Increase quantity</string>
+    <string name="shop_orders_title">Your orders</string>
+    <plurals name="shop_cart_summary">
+        <item quantity="one">%1$d item · ₹%2$d</item>
+        <item quantity="other">%1$d items · ₹%2$d</item>
+    </plurals>
+    <plurals name="shop_order_count">
+        <item quantity="one">%1$d order</item>
+        <item quantity="other">%1$d orders</item>
+    </plurals>
+
+    <!-- Help & consult -->
+    <string name="help">Help &amp; consult</string>
+    <string name="help_subtitle">Answers and ways to reach a pharmacist.</string>
+    <string name="help_emergency_title">Medical emergency?</string>
+    <string name="help_emergency_text">If you have severe symptoms, an allergic reaction, or think you have taken too much medicine, call emergency services now.</string>
+    <string name="call_emergency">Call emergency</string>
+    <string name="help_consult_title">Talk to a pharmacist</string>
+    <string name="help_consult_text">Email our care team with your question. Include the medicine name and dosage if relevant.</string>
+    <string name="email_support">Email support</string>
+    <string name="help_faq_title">Common questions</string>
+    <string name="faq_q1">I missed a dose. What should I do?</string>
+    <string name="faq_a1">Take it as soon as you remember, unless it is almost time for the next dose. Never double up. Ask your pharmacist or doctor if you are unsure.</string>
+    <string name="faq_q2">Can I take two medicines together?</string>
+    <string name="faq_a2">Not always. Some medicines interact. Check with a pharmacist or your doctor before combining medicines, especially prescription ones.</string>
+    <string name="faq_q3">How do I update my stock?</string>
+    <string name="faq_a3">Open Medicines, tap the medicine, and change the remaining stock. Marking a dose as taken also reduces it automatically.</string>
+    <string name="faq_q4">Why did my reminder not arrive?</string>
+    <string name="faq_a4">Allow notifications and exact alarms in Profile. Also make sure battery optimisation is not restricting MediTrack on your device.</string>
+    <string name="faq_q5">Is my data shared?</string>
+    <string name="faq_a5">No. MediTrack keeps your medicines, schedules and history on this device. There is no account server and no internet permission.</string>
+    <string name="help_disclaimer">MediTrack does not provide medical advice. Always follow your prescription and consult a qualified professional.</string>
+    <string name="no_email_app">No email app found on this device</string>
+    <string name="no_phone_app">No phone app found on this device</string>
+    <string name="support_email">support@meditrack.app</string>
+    <string name="help_email_subject">MediTrack consultation request</string>
+    <string name="help_email_body">Hi MediTrack care team,\n\nI would like help with:\n\n• Medicine:\n• Question:\n\nThank you.</string>
+    <string name="emergency_number">112</string>
+    <string name="profile_help">Help &amp; consult</string>
+    <string name="profile_help_desc">Talk to a pharmacist or read common questions</string>
 </resources>

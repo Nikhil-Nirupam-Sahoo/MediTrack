@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#5BD6B9</color>
+    <color name="primary_dark">#2FB79C</color>
+    <color name="primary_light">#123D33</color>
+    <color name="on_primary">#04372D</color>
+    <color name="primary_container">#10382F</color>
+    <color name="on_primary_container">#BFF3E4</color>
+
+    <color name="secondary">#FBBF24</color>
+    <color name="on_secondary">#2A1D00</color>
+    <color name="secondary_container">#3A2C0A</color>
+    <color name="on_secondary_container">#FDE68A</color>
+
+    <color name="background">#0E1513</color>
+    <color name="surface">#151E1B</color>
+    <color name="surface_variant">#1E2A26</color>
+    <color name="on_surface">#E7F0EB</color>
+    <color name="on_surface_variant">#A6B7B0</color>
+    <color name="outline">#3C4D46</color>
+    <color name="outline_light">#26332E</color>
+
+    <color name="success">#4ADE80</color>
+    <color name="success_container">#10331F</color>
+    <color name="success_dark">#86EFAC</color>
+    <color name="warning">#FBBF24</color>
+    <color name="warning_container">#3A2A0B</color>
+    <color name="warning_dark">#FCD34D</color>
+    <color name="danger">#F87171</color>
+    <color name="on_danger">#2B0B0B</color>
+    <color name="danger_container">#3B1414</color>
+    <color name="danger_dark">#FCA5A5</color>
+    <color name="neutral_container">#22302B</color>
+    <color name="neutral_dark">#CBD5E1</color>
+
+    <color name="chart_track">#2A3A34</color>
+    <color name="chart_bar">#2DD4BF</color>
+    <color name="scrim">#99000000</color>
+</resources>

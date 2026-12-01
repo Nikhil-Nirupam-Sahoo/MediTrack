@@ -2,6 +2,7 @@ package com.meditrack.app.ui.medicines
 
 import android.os.Bundle
 import android.view.inputmethod.InputMethodManager
+import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.getSystemService
@@ -10,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import com.meditrack.app.MediTrackApp
 import com.meditrack.app.R
 import com.meditrack.app.data.Medicine
+import com.meditrack.app.data.MedicineCatalog
 import com.meditrack.app.databinding.ActivityAddMedicineBinding
 import kotlinx.coroutines.launch
 
@@ -28,6 +30,15 @@ class AddMedicineActivity : AppCompatActivity() {
 
         binding.toolbar.setNavigationOnClickListener { finish() }
         requestedId = intent.getLongExtra(EXTRA_MEDICINE_ID, -1L)
+
+        binding.etName.setAdapter(
+            ArrayAdapter(
+                this,
+                android.R.layout.simple_dropdown_item_1line,
+                MedicineCatalog.suggestionLabels()
+            )
+        )
+        binding.etName.threshold = 1
 
         if (requestedId > 0) {
             binding.toolbar.title = getString(R.string.edit_medicine)

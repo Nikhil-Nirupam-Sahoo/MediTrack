@@ -66,6 +66,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.cardLowStock.setOnClickListener {
             (activity as? MainActivity)?.selectTab(R.id.nav_medicines)
         }
+        binding.btnHistory.setOnClickListener {
+            (activity as? MainActivity)?.openHistory()
+        }
         binding.btnEnableExact.setOnClickListener { openExactAlarmSettings() }
         binding.btnEmptyAction.setOnClickListener { openEmptyAction() }
 

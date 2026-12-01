@@ -21,8 +21,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.meditrack.app.MediTrackApp
 import com.meditrack.app.R
 import com.meditrack.app.databinding.FragmentProfileBinding
+import com.meditrack.app.ui.MainActivity
 import com.meditrack.app.ui.auth.LoginActivity
 import com.meditrack.app.ui.common.MainViewModel
+import com.meditrack.app.ui.help.HelpActivity
+import com.meditrack.app.util.ThemeManager
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
@@ -72,6 +75,14 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         bindNotificationSwitch()
         binding.btnExactSettings.setOnClickListener { openExactAlarmSettings() }
         binding.btnLogout.setOnClickListener { confirmLogout() }
+        binding.cardAppearance.setOnClickListener { showThemeDialog() }
+        binding.cardHelp.setOnClickListener {
+            startActivity(Intent(requireContext(), HelpActivity::class.java))
+        }
+        binding.cardHistory.setOnClickListener {
+            (activity as? MainActivity)?.openHistory()
+        }
+        updateThemeSummary()
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -91,6 +102,44 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     override fun onResume() {
         super.onResume()
         updateExactAlarmRow()
+        updateThemeSummary()
+    }
+
+    private fun updateThemeSummary() {
+        if (_binding == null) return
+        binding.tvThemeSummary.setText(
+            when (ThemeManager.currentMode(requireContext())) {
+                ThemeManager.MODE_LIGHT -> R.string.theme_summary_light
+                ThemeManager.MODE_DARK -> R.string.theme_summary_dark
+                else -> R.string.theme_summary_system
+            }
+        )
+    }
+
+    private fun showThemeDialog() {
+        val labels = arrayOf(
+            getString(R.string.theme_system),
+            getString(R.string.theme_light),
+            getString(R.string.theme_dark)
+        )
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.theme_dialog_title))
+            .setSingleChoiceItems(
+                labels,
+                ThemeManager.currentMode(requireContext())
+            ) { dialog, which ->
+                // A night-mode change recreates the activity; ask it to return to Profile.
+                requireContext()
+                    .getSharedPreferences(MainActivity.PREFS_NAV, android.content.Context.MODE_PRIVATE)
+                    .edit()
+                    .putInt(MainActivity.KEY_RESTORE_TAB, R.id.nav_profile)
+                    .apply()
+                ThemeManager.setMode(requireContext(), which)
+                updateThemeSummary()
+                dialog.dismiss()
+            }
+            .setNegativeButton(getString(R.string.cancel), null)
+            .show()
     }
 
     private fun bindNotificationSwitch() {

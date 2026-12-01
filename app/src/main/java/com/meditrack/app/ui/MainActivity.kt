@@ -21,12 +21,14 @@ import com.meditrack.app.ui.home.HomeFragment
 import com.meditrack.app.ui.medicines.MedicinesFragment
 import com.meditrack.app.ui.profile.ProfileFragment
 import com.meditrack.app.ui.schedule.ScheduleFragment
+import com.meditrack.app.ui.shop.ShopFragment
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val app: MediTrackApp by lazy { application as MediTrackApp }
+    private var currentTabId = R.id.nav_home
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -45,15 +47,20 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.bottomNav.setOnItemSelectedListener { item ->
+            currentTabId = item.itemId
             showTab(item.itemId)
             true
         }
 
-        if (savedInstanceState == null) {
-            binding.bottomNav.selectedItemId = R.id.nav_home
-        } else {
-            showTab(binding.bottomNav.selectedItemId)
+        currentTabId = savedInstanceState?.getInt(KEY_TAB, R.id.nav_home) ?: R.id.nav_home
+        val navPrefs = getSharedPreferences(PREFS_NAV, MODE_PRIVATE)
+        val pendingTab = navPrefs.getInt(KEY_RESTORE_TAB, 0)
+        if (pendingTab != 0) {
+            currentTabId = pendingTab
+            navPrefs.edit().remove(KEY_RESTORE_TAB).apply()
         }
+        binding.bottomNav.selectedItemId = currentTabId
+        showTab(currentTabId)
 
         handleIntentTab(intent)
         requestNotificationPermission()
@@ -73,6 +80,11 @@ class MainActivity : AppCompatActivity() {
             return
         }
         refreshReminders()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt(KEY_TAB, currentTabId)
+        super.onSaveInstanceState(outState)
     }
 
     fun selectTab(itemId: Int) {
@@ -96,16 +108,31 @@ class MainActivity : AppCompatActivity() {
     private fun createFragment(itemId: Int): Fragment = when (itemId) {
         R.id.nav_medicines -> MedicinesFragment()
         R.id.nav_schedule -> ScheduleFragment()
-        R.id.nav_history -> HistoryFragment()
+        R.id.nav_shop -> ShopFragment()
         R.id.nav_profile -> ProfileFragment()
         else -> HomeFragment()
+    }
+
+    /** History is reachable from Home and Profile; it is not a bottom-nav tab. */
+    fun openHistory() {
+        val tag = TAG_HISTORY
+        supportFragmentManager.commit {
+            setReorderingAllowed(true)
+            supportFragmentManager.fragments.forEach { hide(it) }
+            val existing = supportFragmentManager.findFragmentByTag(tag)
+            if (existing != null) {
+                show(existing)
+            } else {
+                add(R.id.fragmentContainer, HistoryFragment(), tag)
+            }
+        }
     }
 
     private fun handleIntentTab(intent: Intent?) {
         when (intent?.getStringExtra(EXTRA_TAB)) {
             TAB_MEDICINES -> selectTab(R.id.nav_medicines)
             TAB_SCHEDULE -> selectTab(R.id.nav_schedule)
-            TAB_HISTORY -> selectTab(R.id.nav_history)
+            TAB_SHOP -> selectTab(R.id.nav_shop)
             TAB_PROFILE -> selectTab(R.id.nav_profile)
         }
     }
@@ -141,7 +168,11 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_TAB = "extra_tab"
         const val TAB_MEDICINES = "medicines"
         const val TAB_SCHEDULE = "schedule"
-        const val TAB_HISTORY = "history"
+        const val TAB_SHOP = "shop"
         const val TAB_PROFILE = "profile"
+        const val PREFS_NAV = "navigation"
+        const val KEY_RESTORE_TAB = "restore_tab"
+        private const val TAG_HISTORY = "history"
+        private const val KEY_TAB = "selected_tab"
     }
 }

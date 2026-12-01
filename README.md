@@ -20,9 +20,16 @@ no internet permission, no analytics.
   **Snooze** actions, plus an optional full-screen reminder when the device is locked.
   Snooze re-alerts after 10 minutes.
 - **History:** 30-day adherence percentage, taken/skipped/missed totals, day streak,
-  7-day chart and a filterable dose log.
+  7-day chart and a filterable dose log. Open it from **Home → History** or
+  **Profile → History**.
 - **Stock alerts:** immediate notification when stock reaches the threshold, plus a daily
   WorkManager stock check.
+- **Appearance:** light, dark or system theme from **Profile → Appearance**; the choice is
+  remembered and applies to every screen, including the reminder.
+- **Pharmacy:** a local demo catalogue with category filters, search-as-you-type medicine
+  suggestions, a cart and order history saved on the device. No payment or network call.
+- **Help & consult:** emergency dialling, a pharmacist email action and common medicine
+  questions from **Profile → Help & consult** or the Pharmacy header.
 - **Boot/time-change safety:** alarms are rescheduled after reboot, time or timezone
   changes, and app updates.
 
@@ -80,7 +87,8 @@ adb shell monkey -p com.meditrack.app -c android.intent.category.LAUNCHER 1
 - `dose_logs` — one row per schedule per day (`PENDING`, `TAKEN`, `SKIPPED`).
 
 Deleting a medicine or schedule cascades to its schedules/logs. Signing out cancels alarms
-and notifications but keeps local data for the next sign-in.
+and notifications but keeps local data for the next sign-in. Demo pharmacy orders are kept
+in a separate local preference file.
 
 ## Project layout
 
@@ -88,8 +96,8 @@ and notifications but keeps local data for the next sign-in.
 app/src/main/java/com/meditrack/app/
   data/            Room entities, DAOs, repository, session, password hashing
   notifications/   notification helper, alarm scheduler, receivers, stock worker
-  ui/              auth, home, medicines, schedule, history, profile, reminder screens
-  util/            date/time helpers
+  ui/              auth, home, medicines, schedule, shop, help, history, profile, reminder screens
+  util/            date/time helpers, theme preference
 app/src/main/res/
   layout/          screen and list item layouts
   drawable/        icons and backgrounds

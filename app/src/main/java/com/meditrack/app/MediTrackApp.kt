@@ -10,6 +10,7 @@ import com.meditrack.app.data.SessionManager
 import com.meditrack.app.notifications.AlarmScheduler
 import com.meditrack.app.notifications.NotificationHelper
 import com.meditrack.app.notifications.StockCheckWorker
+import com.meditrack.app.util.ThemeManager
 import java.util.concurrent.TimeUnit
 
 class MediTrackApp : Application() {
@@ -25,6 +26,7 @@ class MediTrackApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        ThemeManager.applySaved(this)
         session = SessionManager(this)
         notificationHelper = NotificationHelper(this)
         notificationHelper.createChannels()

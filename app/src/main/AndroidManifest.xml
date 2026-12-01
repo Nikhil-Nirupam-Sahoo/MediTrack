@@ -42,6 +42,10 @@
             android:launchMode="singleTop" />
 
         <activity
+            android:name=".ui.help.HelpActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.medicines.AddMedicineActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
