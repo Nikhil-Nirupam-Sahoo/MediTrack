@@ -10,3 +10,6 @@
 .externalNativeBuild/
 .cxx/
 /app/build/
+
+# Local release artifacts
+/dist/
