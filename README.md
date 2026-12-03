@@ -4,6 +4,12 @@ MediTrack is a local-first Android medicine reminder app. It keeps your medicine
 daily dose schedule, reminders and adherence history on the device — no account server,
 no internet permission, no analytics.
 
+## Download
+
+Get the latest signed APK from the [GitHub Releases page](https://github.com/Nikhil-Nirupam-Sahoo/MediTrack/releases/latest).
+Download `MediTrack-v1.1.0.apk` to your phone, open it, and allow installation from unknown
+sources when Android asks. Version history and release notes are in [CHANGELOG.md](CHANGELOG.md).
+
 ## Features
 
 - **Account:** register / sign in with a locally stored PBKDF2-hashed password and a
@@ -68,6 +74,29 @@ Install and launch it with:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell monkey -p com.meditrack.app -c android.intent.category.LAUNCHER 1
 ```
+
+### Building a signed release
+
+Release builds are signed with a locally generated JKS keystore. The keystore and its
+passwords are deliberately kept out of Git; add these keys to `local.properties` on the
+machine that builds releases:
+
+```properties
+release.keystore=keystore/meditrack-release.jks
+release.storePassword=<store password>
+release.keyAlias=meditrack
+release.keyPassword=<key password>
+```
+
+Then run:
+
+```bash
+./gradlew assembleRelease
+```
+
+The signed APK is written to `app/build/outputs/apk/release/app-release.apk`. Keep the
+keystore file and passwords safe — every future update must be signed with the same key.
+Without the keys, the build still succeeds but produces an unsigned APK.
 
 ## First run
 
