@@ -8,7 +8,9 @@ no internet permission, no analytics.
 
 Get the latest signed APK from the [GitHub Releases page](https://github.com/Nikhil-Nirupam-Sahoo/MediTrack/releases/latest).
 Download `MediTrack-v1.1.0.apk` to your phone, open it, and allow installation from unknown
-sources when Android asks. Version history and release notes are in [CHANGELOG.md](CHANGELOG.md).
+sources when Android asks. If you previously installed a debug build, uninstall it first —
+release and debug builds use different signing keys. Version history and release notes are
+in [CHANGELOG.md](CHANGELOG.md).
 
 ## Features
 
